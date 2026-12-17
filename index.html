@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LongLife Vets</title>
-<meta name="description" content="Clínica veterinária no Espaço Village, em Brumadinho. Consultas, vacinas, cirurgias, internação, raio-X digital e exames de sangue com resultado em 5 minutos.">
+<meta name="description" content="Clínica veterinária no Espaço Village, em Brumadinho. Consultas, neurologia, vacinas, cirurgias, internação, raio-X digital e exames de sangue com resultado em 5 minutos.">
 <meta property="og:title" content="LongLife Vets · Clínica Veterinária em Brumadinho">
 <meta property="og:description" content="Exames de sangue em 5 minutos, raio-X digital e bloco cirúrgico na própria clínica. Agende pelo WhatsApp.">
 <meta property="og:image" content="fachada.jpg">
@@ -12,8 +12,41 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
+<!-- Medição dos anúncios. Preencha os IDs abaixo quando a clínica liberar o acesso às contas.
+     Enquanto estiverem vazios, nada é carregado e a página funciona normalmente. -->
+<script>
+  window.MEDICAO = {
+    metaPixelId: "",          // Pixel da Meta, só números (Gerenciador de Eventos > Fontes de dados)
+    googleAdsId: "",          // Tag do Google Ads, formato "AW-123456789"
+    googleAdsLabel: "",       // Rótulo da conversão "Clique no WhatsApp", ex.: "AbCdEfGhIjK"
+    ga4Id: ""                 // Opcional: Google Analytics 4, formato "G-XXXXXXX"
+  };
+  (function (m) {
+    if (m.metaPixelId) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', m.metaPixelId);
+      fbq('track', 'PageView');
+    }
+    var gId = m.googleAdsId || m.ga4Id;
+    if (gId) {
+      var t = document.createElement('script');
+      t.async = true;
+      t.src = 'https://www.googletagmanager.com/gtag/js?id=' + gId;
+      document.head.appendChild(t);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      if (m.googleAdsId) gtag('config', m.googleAdsId);
+      if (m.ga4Id) gtag('config', m.ga4Id);
+    }
+  })(window.MEDICAO);
+</script>
 <style>
-/* Layout: faixa de reinauguração no topo, hero em duas colunas com a fachada em arco, depois blocos alternando papel claro e teal da marca */
+/* Layout: hero em duas colunas com a fachada em arco, depois blocos alternando papel claro e teal da marca */
 :root{
   --teal:#0b8fa6;        /* fundo da logo */
   --teal-deep:#0a5f6f;   /* texto em destaque, botões em hover */
@@ -22,7 +55,10 @@
   --paper:#f3f8f7;       /* fundo neutro puxado pro teal */
   --white:#ffffff;
   --line:#d3e4e3;
-  --flor:#d9466f;        /* rosa das flores da entrada, só para a reinauguração */
+  --flor:#d9466f;        /* rosa das flores da entrada, usado no contorno de foco */
+  --rosa:#f4b6c5;        /* rosa médio-claro: contraste com o teal */
+  --rosa-claro:#fce9ee;  /* fundo rosado suave */
+  --rosa-forte:#c2557a;  /* rosa para ícones e detalhes sobre fundo claro */
   --zap:#1f9d55;
   --display:"Young Serif", Georgia, "Times New Roman", serif;
   --body:"Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -48,12 +84,6 @@ p{margin:0}
 .btn-ghost{border:1.5px solid currentColor;color:var(--teal-deep)}
 .btn svg{width:20px;height:20px;flex:none}
 
-/* Faixa reinauguração */
-.evento{background:var(--flor);color:var(--white);font-size:15px}
-.evento .wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;padding-block:10px;text-align:center}
-.evento strong{font-weight:700}
-.evento a{font-weight:600;text-underline-offset:3px}
-
 /* Topo */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(243,248,247,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
@@ -70,10 +100,12 @@ header .btn{padding:11px 18px;font-size:15px}
 .hero .lead{margin-top:20px;font-size:19px;color:var(--muted);max-width:34em}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .hero .fatos{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 0;padding:0;list-style:none}
-.hero .fatos li{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--teal-deep)}
+.hero .fatos li{background:var(--rosa-claro);border:1px solid var(--rosa);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--teal-deep)}
 .arco{position:relative;max-width:420px;justify-self:end;width:100%}
+.arco::before{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:var(--rosa);right:-34px;top:-26px;z-index:0}
+.arco img{position:relative;z-index:1}
 .arco img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px var(--radius) var(--radius)}
-.arco figcaption{position:absolute;left:-28px;bottom:36px;background:var(--white);border-radius:14px;padding:14px 18px;box-shadow:0 12px 30px rgba(10,60,70,.16);font-size:14px;line-height:1.35;max-width:220px}
+.arco figcaption{position:absolute;z-index:1;border-left:4px solid var(--rosa);left:-28px;bottom:36px;background:var(--white);border-radius:14px;padding:14px 18px;box-shadow:0 12px 30px rgba(10,60,70,.16);font-size:14px;line-height:1.35;max-width:220px}
 .arco figcaption b{display:block;font-family:var(--display);font-weight:400;font-size:20px;color:var(--teal-deep)}
 
 /* Destaque: exames */
@@ -101,13 +133,19 @@ section.servicos .wrap{padding-block:88px}
 .equipe-foto{margin:0;position:sticky;top:96px;background:var(--ink);color:var(--white);border-radius:24px;overflow:hidden}
 .equipe-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 22%}
 .equipe-foto figcaption{padding:20px 24px 24px}
-.equipe-foto .eyebrow{color:#8fdbe6}
+.equipe-foto .eyebrow{color:var(--rosa)}
 .equipe-foto p{margin-top:6px;color:#d4e6e8;font-size:15.5px}
 .grade{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px}
 .servico{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:10px}
 .servico svg{width:34px;height:34px;color:var(--teal)}
 .servico h3{font-size:22px}
 .servico p{font-size:15.5px;color:var(--muted)}
+/* Especialidade em destaque: ocupa a linha toda da grade, fundo teal */
+.servico.destaque{grid-column:1/-1;background:var(--teal-deep);border-color:var(--teal-deep);color:var(--white)}
+.servico.destaque svg{color:#8fdbe6}
+.servico.destaque p{color:#d4e6e8}
+.servico.destaque .selo{align-self:flex-start;background:var(--rosa);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.servico.destaque .btn{align-self:flex-start;margin-top:6px}
 
 /* Estrutura / galeria */
 .estrutura{background:var(--white);border-block:1px solid var(--line)}
@@ -122,13 +160,14 @@ section.servicos .wrap{padding-block:88px}
 .g3,.g4{grid-column:span 3}
 
 /* Perto de casa */
+.perto{background:var(--rosa-claro);border-block:1px solid var(--rosa)}
 .perto .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-block:88px}
 .perto img{border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;width:100%}
 .perto h2{font-size:clamp(30px,3.8vw,46px);margin-top:10px}
 .perto p{margin-top:16px;color:var(--muted)}
 .perto ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px}
 .perto li{display:flex;gap:12px;align-items:flex-start}
-.perto li svg{flex:none;width:22px;height:22px;color:var(--teal);margin-top:3px}
+.perto li svg{flex:none;width:22px;height:22px;color:var(--rosa-forte);margin-top:3px}
 
 /* Contato */
 .contato{background:var(--ink);color:var(--white)}
@@ -138,7 +177,7 @@ section.servicos .wrap{padding-block:88px}
 .contato .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .contato .btn-ghost{color:var(--white)}
 .dados{display:grid;gap:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:28px}
-.dados .eyebrow{color:#8fdbe6}
+.dados .eyebrow{color:var(--rosa)}
 .dados p{margin-top:6px;font-size:16px;color:#e9f4f5}
 .dados a{text-underline-offset:3px}
 .tel{font-family:var(--display);font-size:26px;letter-spacing:.01em}
@@ -147,41 +186,6 @@ footer{background:var(--ink);color:#8fb0b5;border-top:1px solid rgba(255,255,255
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-block:26px}
 footer img{height:38px;width:auto;opacity:.95}
 
-/* Save the date: convite em forma de ingresso, entre o hero e os exames */
-.save{background:var(--flor);color:var(--white);position:relative;overflow:hidden}
-.save::before,.save::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.22);pointer-events:none}
-.save::before{width:520px;height:520px;right:-160px;top:-220px}
-.save::after{width:300px;height:300px;left:-120px;bottom:-170px}
-.save .wrap{position:relative;z-index:1;padding-block:72px}
-.convite{display:grid;grid-template-columns:auto 1fr;background:var(--white);color:var(--ink);border-radius:24px;box-shadow:0 24px 60px rgba(80,10,35,.25)}
-.calendario{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:36px 44px;background:var(--paper);border-radius:24px 0 0 24px;border-right:2px dashed var(--line);text-align:center}
-.calendario::before,.calendario::after{content:"";position:absolute;right:-15px;width:28px;height:28px;border-radius:50%;background:var(--flor)}
-.calendario::before{top:-14px}.calendario::after{bottom:-14px}
-.calendario .mes{font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--flor)}
-.calendario .dia{font-family:var(--display);font-size:clamp(96px,11vw,132px);line-height:.95;color:var(--teal-deep)}
-.calendario .semana{font-size:15px;font-weight:600;color:var(--muted)}
-.calendario .hora{margin-top:10px;background:var(--teal);color:var(--white);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
-.convite-txt{padding:40px 44px;min-width:0}
-.convite-txt .eyebrow{color:var(--flor);font-size:14px}
-.convite-txt h2{font-size:clamp(30px,3.6vw,46px);margin-top:10px}
-.convite-txt h2 em{font-style:normal;color:var(--teal)}
-.convite-txt > p{margin-top:12px;color:var(--muted);max-width:36em}
-.contagem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:24px;max-width:380px}
-.contagem div{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}
-.contagem b{display:block;font-family:var(--display);font-weight:400;font-size:36px;line-height:1.1;color:var(--teal-deep);font-variant-numeric:tabular-nums}
-.contagem span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.contagem-hoje{margin-top:24px;font-family:var(--display);font-size:28px;color:var(--flor)}
-.save .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.save .btn-ghost{color:var(--teal-deep)}
-@media (max-width:760px){
-  .convite{grid-template-columns:1fr}
-  .calendario{flex-direction:row;flex-wrap:wrap;gap:4px 14px;padding:24px;border-radius:24px 24px 0 0;border-right:0;border-bottom:2px dashed var(--line)}
-  .calendario::before,.calendario::after{top:auto;bottom:-15px;right:auto}
-  .calendario::before{left:-14px}.calendario::after{right:-14px;left:auto}
-  .calendario .dia{font-size:84px}
-  .convite-txt{padding:28px 22px 30px}
-  .save .wrap{padding-block:48px}
-  .save .ctas .btn{width:100%}
 }
 
 /* Botão fixo no celular */
@@ -232,14 +236,6 @@ footer img{height:38px;width:auto;opacity:.95}
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
 </svg>
 
-<div class="evento" id="evento">
-  <div class="wrap">
-    <span><strong>Reinauguração · sábado, 10 de outubro, das 9h às 14h</strong></span>
-    <span>Venha conhecer o novo espaço! Teremos brindes e muitas novidades.</span>
-    <a href="#reinauguracao">Saiba mais</a>
-  </div>
-</div>
-
 <header>
   <div class="wrap">
     <a href="#topo" aria-label="LongLife Vets, início"><img src="logo-teal.png" alt="LongLife Vets"></a>
@@ -260,7 +256,7 @@ footer img{height:38px;width:auto;opacity:.95}
     <div>
       <p class="eyebrow">Clínica veterinária em Brumadinho</p>
       <h1 style="margin-top:14px">Exame, diagnóstico e tratamento <em>no mesmo lugar</em>, perto de casa.</h1>
-      <p class="lead">Consultas, vacinas, cirurgias, internação, raio-X digital e exames de sangue com resultado em 5 minutos. Tudo isso na própria clínica, no Espaço Village.</p>
+      <p class="lead">Consultas, neurologia, vacinas, cirurgias, internação, raio-X digital e exames de sangue com resultado em 5 minutos. Tudo isso na própria clínica, no Espaço Village.</p>
       <div class="ctas">
         <a class="btn btn-zap js-zap" href="https://wa.me/5531999292222"><svg><use href="#i-zap"/></svg>Agendar pelo WhatsApp</a>
         <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
@@ -270,41 +266,13 @@ footer img{height:38px;width:auto;opacity:.95}
         <li>Raio-X digital</li>
         <li>Ultrassonografia</li>
         <li>Bloco cirúrgico</li>
+        <li>Neurologista veterinária</li>
       </ul>
     </div>
     <figure class="arco">
       <img src="fachada.jpg" alt="Entrada da LongLife Vets, com a fachada e o canteiro de flores no Espaço Village" style="object-position:72% center">
       <figcaption><b>Espaço Village</b>Rua Rui Barbosa, 200 · Córrego Ferreira</figcaption>
     </figure>
-  </div>
-</section>
-
-<section class="save" id="reinauguracao">
-  <div class="wrap">
-    <div class="convite">
-      <div class="calendario" aria-label="Sábado, 10 de outubro, das 9h às 14h">
-        <span class="mes">Outubro</span>
-        <span class="dia">10</span>
-        <span class="semana">Sábado</span>
-        <span class="hora">9h às 14h</span>
-      </div>
-      <div class="convite-txt">
-        <p class="eyebrow">Save the date · está chegando</p>
-        <h2>Reinauguração da LongLife Vets: <em>você é nosso convidado</em>.</h2>
-        <p>Venha conhecer de perto a nossa casa nova, com o bloco cirúrgico, o laboratório e a recepção em meio ao verde. Traga a família e o seu pet. Teremos brindes, parceiros e muitas novidades.</p>
-        <div class="contagem" id="contagem" aria-live="polite">
-          <div><b id="cd-d">--</b><span>dias</span></div>
-          <div><b id="cd-h">--</b><span>horas</span></div>
-          <div><b id="cd-m">--</b><span>min</span></div>
-          <div><b id="cd-s">--</b><span>seg</span></div>
-        </div>
-        <p class="contagem-hoje" id="hoje" hidden>É hoje! Estamos de portas abertas até as 14h.</p>
-        <div class="ctas">
-          <a class="btn btn-zap" id="confirmar" href="https://wa.me/5531999292222"><svg><use href="#i-zap"/></svg>Confirmar presença</a>
-          <a class="btn btn-ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Reinaugura%C3%A7%C3%A3o%20LongLife%20Vets&amp;dates=20261010T120000Z/20261010T170000Z&amp;details=Venha%20conhecer%20o%20novo%20espa%C3%A7o%20da%20LongLife%20Vets.%20Brindes%20e%20novidades!&amp;location=Rua%20Rui%20Barbosa%2C%20200%20-%20Espa%C3%A7o%20Village%2C%20Brumadinho%20-%20MG" target="_blank" rel="noopener">Salvar na agenda</a>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -339,7 +307,8 @@ footer img{height:38px;width:auto;opacity:.95}
       <img src="equipe.jpg" alt="Equipe da LongLife Vets com camisas polo da clínica" loading="lazy">
       <figcaption>
         <p class="eyebrow">Nossa equipe</p>
-        <p>Profissionais que acompanham o seu pet em cada etapa, da primeira consulta à recuperação.</p>
+        <p>Clínicos, cirurgiã e neurologista que acompanham o seu pet em cada etapa, da primeira consulta à recuperação.</p>
+        <!-- Quando a clínica mandar nome e foto da neurologista: trocar equipe.jpg por uma foto com ela ou incluir aqui "Dra. NOME, neurologista veterinária". -->
       </figcaption>
     </figure>
     <div>
@@ -348,6 +317,13 @@ footer img{height:38px;width:auto;opacity:.95}
       <h2>Do check-up à cirurgia, sem precisar levar o pet para outro lugar.</h2>
     </div>
     <div class="grade">
+      <article class="servico destaque" id="neurologia">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1Z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/><path d="M12 9h2M12 14h3"/></svg>
+        <span class="selo">Especialidade</span>
+        <h3>Neurologia veterinária</h3>
+        <p>Convulsões, andar torto ou cambaleante, dor na coluna e fraqueza nas patas pedem avaliação de um especialista. Com a neurologista da LongLife, você não precisa ir até BH para isso.</p>
+        <a class="btn btn-zap js-zap" data-msg="Olá! Vim pelo site e gostaria de agendar uma avaliação com a neurologista." href="https://wa.me/5531999292222"><svg><use href="#i-zap"/></svg>Agendar avaliação neurológica</a>
+      </article>
       <article class="servico">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg>
         <h3>Consultas</h3>
@@ -414,7 +390,7 @@ footer img{height:38px;width:auto;opacity:.95}
     <div>
       <p class="eyebrow">Para quem mora na região</p>
       <h2>Não é preciso ir até BH quando o seu pet precisar de atendimento.</h2>
-      <p>Se você mora em Brumadinho, Casa Branca, Retiro das Pedras ou Recanto da Aldeia, encontra na LongLife Vets tudo o que antes exigia várias idas e vindas: consulta, exames laboratoriais, exames de imagem e cirurgia.</p>
+      <p>Se você mora em Brumadinho, Casa Branca, Retiro das Pedras ou Recanto da Aldeia, encontra na LongLife Vets tudo o que antes exigia várias idas e vindas: consulta, exames laboratoriais, exames de imagem, cirurgia e neurologia.</p>
       <ul>
         <li><svg><use href="#i-check"/></svg><span>Diagnóstico mais rápido, com exames laboratoriais e de imagem feitos na clínica.</span></li>
         <li><svg><use href="#i-check"/></svg><span>Menos estresse para o pet, que não precisa enfrentar uma viagem longa.</span></li>
@@ -428,7 +404,7 @@ footer img{height:38px;width:auto;opacity:.95}
 <section class="contato" id="contato">
   <div class="wrap">
     <div>
-      <p class="eyebrow" style="color:#8fdbe6">Agende uma consulta</p>
+      <p class="eyebrow" style="color:var(--rosa)">Agende uma consulta</p>
       <h2 style="margin-top:10px">Envie uma mensagem e encontraremos o melhor horário para o seu pet.</h2>
       <p class="lead">Os agendamentos são feitos pelo WhatsApp da clínica.</p>
       <div class="ctas">
@@ -467,40 +443,32 @@ footer img{height:38px;width:auto;opacity:.95}
 </div>
 
 <script>
-  // Mensagem pronta no WhatsApp
-  var msg = encodeURIComponent("Olá! Vim pelo site da LongLife Vets e gostaria de agendar um atendimento.");
+  // Mensagem pronta no WhatsApp. Cada campanha pode ter a sua: no link do anúncio,
+  // acrescente ?c=checkup, ?c=neuro, ?c=condominio ou ?c=consulta.
+  var MENSAGENS = {
+    padrao: "Olá! Vim pelo site da LongLife Vets e gostaria de agendar um atendimento.",
+    consulta: "Olá! Vim pelo site da LongLife Vets e quero agendar uma primeira consulta.",
+    checkup: "Olá! Vim pelo site da LongLife Vets e quero agendar um check-up.",
+    neuro: "Olá! Vim pelo site da LongLife Vets e quero falar sobre neurologia.",
+    condominio: "Olá! Moro na região e vim pelo site da LongLife Vets. Quero agendar um atendimento."
+  };
+  var params = new URLSearchParams(location.search);
+  var campanha = params.get("c") || params.get("utm_campaign") || "";
+  var msgPadrao = MENSAGENS[campanha] || MENSAGENS.padrao;
   document.querySelectorAll(".js-zap").forEach(function (a) {
-    a.href = "https://wa.me/5531999292222?text=" + msg;
+    a.href = "https://wa.me/5531999292222?text=" + encodeURIComponent(a.dataset.msg || msgPadrao);
     a.target = "_blank";
     a.rel = "noopener";
+    a.addEventListener("click", function () {
+      // Evento de conversão: clique no WhatsApp
+      if (window.fbq) fbq("track", "Contact", { content_name: campanha || "site" });
+      if (window.gtag) {
+        var m = window.MEDICAO;
+        if (m.googleAdsId && m.googleAdsLabel) gtag("event", "conversion", { send_to: m.googleAdsId + "/" + m.googleAdsLabel });
+        if (m.ga4Id) gtag("event", "clique_whatsapp", { campanha: campanha || "site" });
+      }
+    });
   });
-  // Contagem regressiva; faixa e convite somem sozinhos depois do evento (10/10/2026, 14h)
-  var inicio = new Date("2026-10-10T09:00:00-03:00");
-  var fim = new Date("2026-10-10T14:00:00-03:00");
-  document.getElementById("confirmar").href = "https://wa.me/5531999292222?text=" +
-    encodeURIComponent("Olá! Vou à reinauguração da LongLife Vets no sábado, 10 de outubro.");
-  document.getElementById("confirmar").target = "_blank";
-  function pad(n) { return String(n).padStart(2, "0"); }
-  function contar() {
-    var agora = new Date();
-    if (agora >= fim) {
-      document.getElementById("evento").hidden = true;
-      document.getElementById("reinauguracao").hidden = true;
-      return false;
-    }
-    if (agora >= inicio) {
-      document.getElementById("contagem").hidden = true;
-      document.getElementById("hoje").hidden = false;
-      return true;
-    }
-    var t = Math.floor((inicio - agora) / 1000);
-    document.getElementById("cd-d").textContent = Math.floor(t / 86400);
-    document.getElementById("cd-h").textContent = pad(Math.floor(t % 86400 / 3600));
-    document.getElementById("cd-m").textContent = pad(Math.floor(t % 3600 / 60));
-    document.getElementById("cd-s").textContent = pad(t % 60);
-    return true;
-  }
-  if (contar()) setInterval(contar, 1000);
 </script>
 </body>
 </html>
